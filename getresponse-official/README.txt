@@ -4,7 +4,7 @@ Tags: getresponse, email marketing, ecommerce, marketing, newsletter
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -163,6 +163,12 @@ How to set up the integration in GetResponse:
 For more detailed instructions, please visit [our dedicated FAQ](https://www.getresponse.com/help/how-to-integrate-wordpress-with-getresponse.html).
 
 == Changelog ==
+= 1.10.0 =
+* Added webhooks for deleting, deactivating and activating WooCommerce products and variants
+
+= 1.9.1 =
+* Prioritized WebConnect script loading to help recommendations load earlier
+
 = 1.9.0 =
 * Add support for custom fields
 * Added product availability to WooCommerce variant webhooks

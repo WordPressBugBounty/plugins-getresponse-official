@@ -33,6 +33,7 @@ return array(
     'GetResponse\\WordPress\\Core\\Hook\\Model\\Line_Model' => $baseDir . '/core/hook/model/class-line-model.php',
     'GetResponse\\WordPress\\Core\\Hook\\Model\\Model' => $baseDir . '/core/hook/model/class-model.php',
     'GetResponse\\WordPress\\Core\\Hook\\Model\\Order_Model' => $baseDir . '/core/hook/model/class-order-model.php',
+    'GetResponse\\WordPress\\Core\\Hook\\Model\\Product_Delete_Model' => $baseDir . '/core/hook/model/class-product-delete-model.php',
     'GetResponse\\WordPress\\Core\\Hook\\Model\\Product_Model' => $baseDir . '/core/hook/model/class-product-model.php',
     'GetResponse\\WordPress\\Core\\Hook\\Model\\User_Model' => $baseDir . '/core/hook/model/class-user-model.php',
     'GetResponse\\WordPress\\Core\\Hook\\Model\\Variant_Model' => $baseDir . '/core/hook/model/class-variant-model.php',
@@ -57,6 +58,7 @@ return array(
     'GetResponse\\WordPress\\Integrations\\Woocommerce\\Gr_Cart_Service' => $baseDir . '/integrations/woocommerce/class-gr-cart-service.php',
     'GetResponse\\WordPress\\Integrations\\Woocommerce\\New_Order_Handler' => $baseDir . '/integrations/woocommerce/class-new-order-handler.php',
     'GetResponse\\WordPress\\Integrations\\Woocommerce\\Order_Upsert_Handler' => $baseDir . '/integrations/woocommerce/class-order-upsert-handler.php',
+    'GetResponse\\WordPress\\Integrations\\Woocommerce\\Product_Change_Handler' => $baseDir . '/integrations/woocommerce/class-product-change-handler.php',
     'GetResponse\\WordPress\\Integrations\\Woocommerce\\Product_Upsert_Handler' => $baseDir . '/integrations/woocommerce/class-product-upsert-handler.php',
     'GetResponse\\WordPress\\Integrations\\Woocommerce\\Woocommerce_Integration' => $baseDir . '/integrations/woocommerce/class-woocommerce-integration.php',
 );

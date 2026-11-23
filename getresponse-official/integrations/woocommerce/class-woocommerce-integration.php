@@ -28,6 +28,7 @@ class Woocommerce_Integration implements Integration {
 	private Gr_Cart_Service $gr_cart_service;
 	private LoggerInterface $logger;
 	private User_Custom_Fields_Rest $user_custom_fields;
+	private Product_Change_Handler $product_change_handler;
 
 	public function __construct(
 		Gr_Configuration $gr_configuration,
@@ -64,6 +65,13 @@ class Woocommerce_Integration implements Integration {
 		add_action( 'woocommerce_product_set_stock', array( $this, 'handle_product_stock_change' ) );
 		add_action( 'woocommerce_variation_set_stock', array( $this, 'handle_product_stock_change' ) );
 
+		$this->product_change_handler = new Product_Change_Handler( $this->gr_configuration, $this->gr_hook_service, $this->logger );
+
+		add_action( 'transition_post_status', array( $this->product_change_handler, 'handle_status_transition' ), 10, 3 );
+		add_action( 'before_delete_post', array( $this->product_change_handler, 'handle_before_delete' ), 10, 2 );
+		add_filter( 'wp_untrash_post_status', array( $this->product_change_handler, 'restore_untrashed_status' ), 10, 3 );
+		add_action( 'shutdown', array( $this->product_change_handler, 'flush' ) );
+
 		add_action( 'woocommerce_new_order', array( $this, 'handle_new_order' ), 10, 2 );
 		add_action( 'woocommerce_order_status_changed', array( $this, 'handle_order_status_changed' ), 10, 4 );
 
@@ -89,13 +97,11 @@ class Woocommerce_Integration implements Integration {
 	}
 
 	public function handle_product_upsert( int $product_id ): void {
-		$handler = new Product_Upsert_Handler( $this->gr_configuration, $this->gr_hook_service, $this->logger );
-		$handler->handle( $product_id );
+		$this->product_change_handler->queue_upsert( $product_id );
 	}
 
 	public function handle_product_stock_change( WC_Product $product ): void {
-		$handler = new Product_Upsert_Handler( $this->gr_configuration, $this->gr_hook_service, $this->logger );
-		$handler->handle( $product->get_id() );
+		$this->product_change_handler->queue_upsert( $product->get_id() );
 	}
 
 	public function handle_order_status_changed( ?int $order_id, string $status_from, string $status_to, WC_Order $order ): void {

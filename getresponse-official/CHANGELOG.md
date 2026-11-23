@@ -1,5 +1,11 @@
 Changelog
 =========
+#### 1.10.0 - 2026-11-18
+- Added webhooks for deleting, deactivating and activating WooCommerce products and variants
+
+#### 1.9.1 - 2026-11-17
+- Prioritized WebConnect script loading to help recommendations load earlier
+
 #### 1.9.0 - 2026-10-29
 - Add support for custom fields
 - Added product availability to WooCommerce variant webhooks

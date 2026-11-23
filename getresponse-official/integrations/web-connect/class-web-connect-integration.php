@@ -43,7 +43,7 @@ class Web_Connect_Integration implements Integration {
 	}
 
 	public function init(): void {
-		add_action( 'wp_enqueue_scripts', array( $this, 'inject_base_snippet' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'inject_base_snippet' ), 1 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'inject_page_context' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'inject_category_view_snippet' ) );
 		add_filter( 'woocommerce_after_single_product', array( $this, 'inject_product_view_snippet' ) );
