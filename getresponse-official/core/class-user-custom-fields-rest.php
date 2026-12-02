@@ -87,7 +87,7 @@ class User_Custom_Fields_Rest {
 				'schema'       => array(
 					'description' => __( 'User custom fields / metadata.', 'getresponse-official' ),
 					'type'        => 'object',
-					'context'     => array( 'view', 'edit' ),
+					'context'     => array( 'edit' ),
 					'readonly'    => true,
 				),
 			)
@@ -143,7 +143,7 @@ class User_Custom_Fields_Rest {
 	public function get_user_custom_fields_for_wp_rest( $user ): array {
 		$user_id = $this->extract_user_id( $user );
 
-		if ( $user_id <= 0 ) {
+		if ( $user_id <= 0 || ! current_user_can( 'edit_user', $user_id ) ) {
 			return array();
 		}
 

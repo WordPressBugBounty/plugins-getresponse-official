@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.10.1 - 2026-11-30
+- Improved access controls for user data in REST API responses.
+
 #### 1.10.0 - 2026-11-18
 - Added webhooks for deleting, deactivating and activating WooCommerce products and variants
 

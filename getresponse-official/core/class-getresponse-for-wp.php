@@ -200,7 +200,11 @@ class Getresponse_For_Wp {
 			array(
 				'type'         => 'boolean',
 				'single'       => true,
-				'show_in_rest' => true,
+				'show_in_rest' => array(
+					'schema' => array(
+						'context' => array( 'edit' ),
+					),
+				),
 			)
 		);
 	}
@@ -215,7 +219,8 @@ class Getresponse_For_Wp {
 				'single'       => true,
 				'show_in_rest' => array(
 					'schema' => array(
-						'type' => 'string',
+						'type'    => 'string',
+						'context' => array( 'edit' ),
 					),
 				),
 			)
