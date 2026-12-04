@@ -2,9 +2,9 @@
 Contributors: GetResponse
 Tags: getresponse, email marketing, ecommerce, marketing, newsletter
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.10.1
+Stable tag: 1.10.2
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -163,6 +163,10 @@ How to set up the integration in GetResponse:
 For more detailed instructions, please visit [our dedicated FAQ](https://www.getresponse.com/help/how-to-integrate-wordpress-with-getresponse.html).
 
 == Changelog ==
+= 1.10.2 =
+* Fixed WooCommerce product synchronization after creating or updating variations
+* Added compatibility with WordPress 7.2
+
 = 1.10.1 =
 * Improved access controls for user data in REST API responses.
 

@@ -61,6 +61,8 @@ class Woocommerce_Integration implements Integration {
 
 		add_action( 'woocommerce_new_product', array( $this, 'handle_product_upsert' ) );
 		add_action( 'woocommerce_update_product', array( $this, 'handle_product_upsert' ) );
+		add_action( 'woocommerce_new_product_variation', array( $this, 'handle_variation_upsert' ), 10, 2 );
+		add_action( 'woocommerce_update_product_variation', array( $this, 'handle_variation_upsert' ), 10, 2 );
 
 		add_action( 'woocommerce_product_set_stock', array( $this, 'handle_product_stock_change' ) );
 		add_action( 'woocommerce_variation_set_stock', array( $this, 'handle_product_stock_change' ) );
@@ -98,6 +100,13 @@ class Woocommerce_Integration implements Integration {
 
 	public function handle_product_upsert( int $product_id ): void {
 		$this->product_change_handler->queue_upsert( $product_id );
+	}
+
+	public function handle_variation_upsert( int $variation_id, WC_Product $variation ): void {
+		$parent_id = $variation->get_parent_id();
+		if ( $parent_id > 0 ) {
+			$this->handle_product_upsert( $parent_id );
+		}
 	}
 
 	public function handle_product_stock_change( WC_Product $product ): void {

@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.10.2 - 2026-12-01
+- Fixed WooCommerce product synchronization after creating or updating variations
+- Added compatibility with WordPress 7.2
+
 #### 1.10.1 - 2026-11-30
 - Improved access controls for user data in REST API responses.
 

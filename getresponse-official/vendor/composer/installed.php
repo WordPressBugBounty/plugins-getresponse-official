@@ -3,7 +3,7 @@
         'name' => 'getresponse/getresponse-for-wordpress',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '22e6d35f94a3caee88ef67872cb2a5de05469706',
+        'reference' => '086f091acd0896bdfda71ddd49dc2f445ff98150',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'getresponse/getresponse-for-wordpress' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '22e6d35f94a3caee88ef67872cb2a5de05469706',
+            'reference' => '086f091acd0896bdfda71ddd49dc2f445ff98150',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
